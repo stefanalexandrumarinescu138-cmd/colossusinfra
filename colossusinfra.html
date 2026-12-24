@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colossus Infra | Ridicăm fundația viitorului</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050a14;
+            --bg-surface: #0a1426;
+            --bg-card: rgba(12, 22, 42, 0.78);
+            --accent-cyan: #00d2ff;
+            --accent-cyan-dark: #00a2cc;
+            --accent-steel: #64748b;
+            --accent-gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(0, 210, 255, 0.16);
+            --grid-line: rgba(0, 210, 255, 0.045);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 10, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2563eb, #00d2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-contact-btn {
+            background-color: var(--accent-cyan);
+            color: #03131f !important;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-weight: 700 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.25s ease, transform 0.2s ease !important;
+        }
+
+        .nav-contact-btn:hover {
+            background-color: #38bdf8;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 5% 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 680px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-badge {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            background: rgba(0, 210, 255, 0.08);
+            color: var(--accent-cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 1;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.6rem, 6vw, 5.1rem);
+            font-weight: 900;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.18);
+        }
+
+        .hero-slogan {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 22px;
+        }
+
+        .hero-desc {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            color: #cbd5e1;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.75;
+            margin-bottom: 42px;
+        }
+
+        .hero-actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 14px 26px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.85);
+            color: #e2e8f0;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: #03131f;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 22px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #38bdf8;
+            color: #03131f;
+            border-color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#acasa" class="brand">
+            <div class="brand-logo">CI</div>
+            <div class="brand-text">
+                <span class="brand-name">COLOSSUS INFRA</span>
+                <span class="brand-sub">INFRASTRUCTURE</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#acasa">Acasă</a></li>
+                <li><a href="#despre">Despre Noi</a></li>
+                <li><a href="#divizii">Divizii</a></li>
+                <li><a href="#proiecte">Proiecte</a></li>
+                <li><a href="#tehnologie">Tehnologie</a></li>
+                <li><a href="#parteneriate">Parteneriate</a></li>
+                <li><a href="#economie">Economie</a></li>
+                <li><a href="#cariera">Carieră</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#contact" class="nav-contact-btn">✉ Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="acasa" class="hero">
+        <div class="hero-badge">
+            <span>⛨</span> COMPANIA DE INFRASTRUCTURĂ A COMUNITĂȚII EXPO-INTERCOM
+        </div>
+        <h1 class="hero-title">COLOSSUS INFRA</h1>
+        <p class="hero-slogan">„Ridicăm fundația viitorului. Oțel, beton și inteligență.”</p>
+        <p class="hero-desc">
+            Colossus Infra este pilonul de inginerie grea și infrastructură strategică al Comunității Expo-Intercom Popularis.
+            De la poduri inteligente și autostrăzi digitale până la noduri energetice și cetăți moderne,
+            construim pas cu pas scheletul unei Românii puternice, conectate și suverane.
+        </p>
+        <div class="hero-actions">
+            <a href="#despre" class="btn">DESPRE NOI</a>
+            <a href="#divizii" class="btn">DIVIZII</a>
+            <a href="#proiecte" class="btn btn-primary">PROIECTE</a>
+            <a href="#cariera" class="btn">CARIERĂ</a>
+            <a href="#contact" class="btn">CONTACT</a>
+        </div>
+    </section>
+	<style>
+        /* Layout General Sectiuni */
+        .section {
+            padding: 95px 5%;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-alt {
+            background: rgba(10, 20, 38, 0.55);
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            max-width: 680px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Grid Despre Noi & Metrici */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #cbd5e1;
+            font-size: 15.5px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Grid Carduri (Divizii / Proiecte / Tehnologie) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 28px 24px;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 210, 255, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 26px;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+
+    <!-- Sectiunea Despre Noi -->
+    <section id="despre" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Identitate & Viziune</span>
+                <h2 class="section-title">Despre Colossus Infra</h2>
+                <p class="section-subtitle">
+                    Construită pentru durabilitate, viteză de execuție și autonomie strategică în cadrul Comunității Expo-Intercom Popularis.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        <strong>Colossus Infra</strong> este divizia industrială și de construcții strategice dedicată modernizării infrastructurii critice. Într-o eră în care conectivitatea fizică și digitală definește puterea unei națiuni, proiectăm și ridicăm structuri capabile să reziste deceniilor viitoare.
+                    </p>
+                    <p>
+                        Abordarea noastră combină ingineria civilă clasică — beton armat de înaltă rezistență, oțel structural și execuție riguroasă — cu tehnologii de ultimă generație: senzori IoT integrați în structură, monitorizare în timp real și gemeni digitali (<em>digital twins</em>).
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Divizii Strategice</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Monitorizare Digitală</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Sisteme Inteligente</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">2026+</div>
+                        <div class="stat-label">Viziune pe Termen Lung</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Divizii -->
+    <section id="divizii" class="section section-alt">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Structură Operațională</span>
+                <h2 class="section-title">Diviziile Noastre</h2>
+                <p class="section-subtitle">
+                    Patru piloni specializați care acoperă întregul ciclu al infrastructurii moderne: de la proiectare și execuție până la mentenanță inteligentă.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="card-icon">⬢</span>
+                    <h3 class="card-title">Transport & Poduri Inteligente</h3>
+                    <p class="card-desc">
+                        Autostrăzi digitale, căi ferate de mare viteză, tuneluri și poduri echipate cu senzori structurali pentru siguranță și durabilitate maximă.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">⚡</span>
+                    <h3 class="card-title">Energie & Rețele Strategice</h3>
+                    <p class="card-desc">
+                        Stații de transformare, infrastructură de stocare a energiei și rețele electrice reziliente proiectate pentru autonomie energetică.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">⛨</span>
+                    <h3 class="card-title">Dual-Use & Apărare</h3>
+                    <p class="card-desc">
+                        Baze logistice moderne, coridoare de mobilitate rapidă, consolidări structurale și adăposturi de înaltă rezistență pentru situații critice.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">◈</span>
+                    <h3 class="card-title">Urbanism & Cetăți Digitale</h3>
+                    <p class="card-desc">
+                        Parcuri industriale, hub-uri tehnologice, centre de date și infrastructură telecom integrată direct cu rețeaua ExpoNet.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+	<style>
+        .project-status {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .status-plan {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-gold);
+        }
+
+        .tech-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.8px;
+        }
+    </style>
+
+    <!-- Sectiunea Proiecte -->
+    <section id="proiecte" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Portofoliu Strategic</span>
+                <h2 class="section-title">Proiecte Emblemă</h2>
+                <p class="section-subtitle">
+                    Inițiativele majore care definesc noua arhitectură de transport, energie și reziliență digitală.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="project-status">Concept Activ</span>
+                    <h3 class="card-title">Podul Apolodor 2.0</h3>
+                    <p class="card-desc">
+                        Pod inteligent echipat cu rețea de senzori de vibrație, temperatură și sarcină structurală, conectat la un geamăn digital pentru monitorizare în timp real.
+                    </p>
+                    <div class="tech-meta">SMART BRIDGE • IOT • TELEMETRIE</div>
+                </div>
+
+                <div class="info-card">
+                    <span class="project-status">În Dezvoltare</span>
+                    <h3 class="card-title">Coridorul Carpatic Digital</h3>
+                    <p class="card-desc">
+                        Infrastructură rutieră și feroviară de mare viteză dublată de magistrale de fibră optică și senzori de trafic pentru management automatizat al fluxului.
+                    </p>
+                    <div class="tech-meta">MOBILITATE • FIBRĂ OPTICĂ • V2X</div>
+                </div>
+
+                <div class="info-card">
+                    <span class="project-status status-plan">Planificare</span>
+                    <h3 class="card-title">Rețeaua de Cetăți Digitale</h3>
+                    <p class="card-desc">
+                        Noduri regionale securizate care combină centre de date, micro-rețele energetice autonome și spații logistice dual-use pentru continuitate operațională.
+                    </p>
+                    <div class="tech-meta">DATA CENTERS • ENERGIE • SECURITATE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Tehnologie -->
+    <section id="tehnologie" class="section section-alt">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Inginerie Avansată</span>
+                <h2 class="section-title">Tehnologii & Sisteme</h2>
+                <p class="section-subtitle">
+                    Fiecare șantier Colossus Infra integrează soluții digitale și materiale de nouă generație pentru siguranță și eficiență maximă.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="card-icon">▣</span>
+                    <h3 class="card-title">Beton & Oțel Inteligent</h3>
+                    <p class="card-desc">
+                        Compozite structurale de înaltă durabilitate proiectate cu senzori încorporați pentru detectarea timpurie a micro-fisurilor și solicitărilor extreme.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">⌘</span>
+                    <h3 class="card-title">Gemeni Digitali (Digital Twins)</h3>
+                    <p class="card-desc">
+                        Replici 3D exacte ale podurilor, drumurilor și nodurilor energetice, folosite pentru simulări de trafic, mentenanță predictivă și analiză structurală.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">◎</span>
+                    <h3 class="card-title">Automatizare în Șantier</h3>
+                    <p class="card-desc">
+                        Utilaje ghidate prin GPS de înaltă precizie, drone de scanare topografică și monitorizare automatizată a calității și termenelor de execuție.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+	<style>
+        /* Formular Contact & Footer */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin-bottom: 18px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(5, 10, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 4px;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .form-status {
+            margin-top: 12px;
+            font-size: 13.5px;
+            color: var(--accent-cyan);
+            display: none;
+        }
+
+        .footer {
+            background: #030710;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 36px 5%;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Sectiunea Parteneriate -->
+    <section id="parteneriate" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Rețea Strategică</span>
+                <h2 class="section-title">Parteneriate</h2>
+                <p class="section-subtitle">
+                    Colaborăm cu entități din ecosistemul Expo-Intercom Popularis, institute de cercetare și furnizori industriali locali.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="card-icon">◆</span>
+                    <h3 class="card-title">Expocraft Corporation</h3>
+                    <p class="card-desc">
+                        Integrare directă pe partea de sisteme AI, senzori inteligenți, gemeni digitali și rețele de comunicații ExpoNet.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">⬡</span>
+                    <h3 class="card-title">Cercetare & Universități</h3>
+                    <p class="card-desc">
+                        Programe comune cu facultăți de inginerie civilă, electronică și energetică pentru testarea materialelor de nouă generație.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-icon">▲</span>
+                    <h3 class="card-title">Industrie & Apărare</h3>
+                    <p class="card-desc">
+                        Sprijin tehnic pentru coridoare de mobilitate, baze logistice și infrastructură critică cu dublă utilizare.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Economie -->
+    <section id="economie" class="section section-alt">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Impact Economic</span>
+                <h2 class="section-title">Economie & Dezvoltare</h2>
+                <p class="section-subtitle">
+                    Infrastructura modernă multiplică valoarea economică regională și creează autonomie pe lanțurile de aprovizionare.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h3 class="card-title">Lanțuri Locale</h3>
+                    <p class="card-desc">
+                        Prioritizăm producția internă de oțel, ciment, componente electronice și servicii de inginerie pentru a păstra valoarea în economie.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="card-title">Integrare Interex</h3>
+                    <p class="card-desc">
+                        Transparență bugetară și decontări rapide în ecosistemul economic al Comunității Expo-Intercom Popularis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Cariera -->
+    <section id="cariera" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Echipă & Talent</span>
+                <h2 class="section-title">Carieră la Colossus Infra</h2>
+                <p class="section-subtitle">
+                    Căutăm ingineri, arhitecți, dezvoltatori IoT și specialiști în logistică pregătiți să construiască proiecte de anvergură.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h3 class="card-title">Inginerie Civilă & Poduri</h3>
+                    <p class="card-desc">Proiectare structurală, simulări de rezistență și coordonare de șantier pentru lucrări majore.</p>
+                </div>
+                <div class="info-card">
+                    <h3 class="card-title">Inginerie Electronică & IoT</h3>
+                    <p class="card-desc">Integrarea senzorilor structurali, rețelelor de telemetrie și automatizărilor industriale.</p>
+                </div>
+                <div class="info-card">
+                    <h3 class="card-title">Digital Twins & Software</h3>
+                    <p class="card-desc">Dezvoltarea platformelor 3D de monitorizare în timp real și mentenanță predictivă.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Media -->
+    <section id="media" class="section section-alt">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Comunicate & Arhivă</span>
+                <h2 class="section-title">Media & Actualități</h2>
+                <p class="section-subtitle">
+                    Ultimele evoluții despre proiectele strategice, testele tehnologice și extinderea rețelei Colossus Infra.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="project-status">Decembrie 2026</span>
+                    <h3 class="card-title">Lansarea Portalului Colossus Infra</h3>
+                    <p class="card-desc">
+                        Noua platformă oficială centralizează diviziile, proiectele emblemă și direcțiile strategice ale companiei în cadrul ecosistemului Expo-Intercom.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="project-status status-plan">Arhivă Tehnică</span>
+                    <h3 class="card-title">Simularea Podul Apolodor 2.0</h3>
+                    <p class="card-desc">
+                        Validarea conceptului de monitorizare structurală digitală și senzori integrați pentru poduri cu trafic greu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiunea Contact -->
+    <section id="contact" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-tag">Comunicare Directă</span>
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">
+                    Pentru parteneriate industriale, propuneri de proiecte sau oportunități de carieră, trimite-ne un mesaj.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>
+                        Echipa de coordonare Colossus Infra răspunde solicitărilor privind colaborările strategice, integrarea tehnologică și proiectele de infrastructură.
+                    </p>
+                    <div class="contact-detail">✉ contact@colossus-infra.expo</div>
+                    <div class="contact-detail">◈ Rețea: ExpoNet / Imperium Surf</div>
+                    <div class="contact-detail">⛨ Comunitatea Expo-Intercom Popularis</div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="nume">Nume / Organizație</label>
+                        <input type="text" id="nume" placeholder="Ex: Ing. Andrei Popescu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="exemplu@domeniu.ro" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mesaj">Mesaj</label>
+                        <textarea id="mesaj" rows="4" placeholder="Descrie pe scurt proiectul sau solicitarea..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Trimite Mesajul</button>
+                    <p class="form-status" id="formStatus">Mesajul a fost înregistrat cu succes (mod demonstrativ).</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">COLOSSUS INFRA</div>
+        <p>© 2026 Colossus Infra — Comunitatea Expo-Intercom Popularis. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('formStatus');
+            status.style.display = 'block';
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
